@@ -68,6 +68,7 @@ Thumbs.db
 
 # Project specific
 settings/local.yaml
+.claude/  # Claude Code artifacts (agents, skills, hooks, settings.local.json) — un-tracked per Claude Code convention
 uv.lock
 
 # Backup Files (added by gitignore audit)
