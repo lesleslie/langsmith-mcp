@@ -85,15 +85,14 @@ _bare_mcp = FastMCP(
 )
 
 
-register_http_health_route(_bare_mcp, service_name="langsmith", version=__version__)
-
-
-@_bare_mcp.custom_route("/healthz", methods=["GET"])
-async def healthz_check(request: Any) -> Any:
-    """Kubernetes-style health check endpoint."""
-    from starlette.responses import JSONResponse
-
-    return JSONResponse({"status": "ok"})
+# Canonical /health route via mcp_common.health.register_http_health_route
+# (emits StatusValue.HEALTHY.value in 0.30.0+; supersedes the prior
+# custom_route workaround which targeted StatusValue directly).
+register_http_health_route(
+    _bare_mcp,
+    service_name="langsmith-mcp",
+    version=__version__,
+)
 
 
 # =====================
